@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#193b39">
+<title>تجربة قانون شارل | مختبر تفاعلي بالسحب والإفلات</title>
+<style>
+:root{--forest:#193b39;--forest2:#255f59;--mint:#218c7d;--mintSoft:#e6f4ed;--paper:#fffefa;--bg:#f6f4ef;--ink:#203633;--muted:#667b75;--border:#dde7df;--gold:#e5a74b;--coral:#d87647;--shadow:0 6px 30px #163f3020}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%}body{font:14px/1.7 Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}[hidden]{display:none!important}button:focus-visible,input:focus-visible,.tool:focus-visible{outline:3px solid #e4b658;outline-offset:3px}
+.app{width:100%;min-height:100dvh;padding:12px clamp(10px,1.4vw,22px) 18px;margin:auto}
+.hero{display:flex;align-items:center;gap:16px;justify-content:space-between;background:linear-gradient(112deg,#214d47,#183937);border-radius:20px;padding:15px 21px;color:white;box-shadow:var(--shadow)}.heroTitle small{font-weight:700;color:#b7e4d5}.hero h1{font-size:clamp(17px,2vw,25px);line-height:1.45;margin:4px 0}.reset{background:#f9e6bc;color:#593d27;border:0;font-weight:700;border-radius:12px;padding:11px 18px;white-space:nowrap}.purpose{color:#61756e;font-size:12px;margin:10px 3px 12px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,340px);gap:14px;align-items:start}.content,.sidebar{display:flex;flex-direction:column;gap:13px;min-width:0}.card{background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}.cardhead{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);gap:8px}.cardhead h2{font-size:15px;margin:0}.cardhead small{font-size:11px;color:var(--muted)}.cardbody{padding:15px}.note{font-size:12px;color:var(--muted);line-height:1.9}.status{border-radius:13px;padding:12px 14px;background:#e9f4ed;color:#1d6153;line-height:1.85;font-size:12px;border:1px solid #cce8d7}
+.steps{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:16px}.stepDot{width:31px;height:31px;border-radius:50%;border:1px solid #d4dfd7;background:#f1f4ed;color:#71847a;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto}.stepDot.active{background:#1a8b7b;color:white;border-color:#1a8b7b;box-shadow:0 0 0 4px #c9eadb}.stepDot.done{color:#146854;background:#dcf3e5;border-color:#a3d7c0}.stepLine{height:2px;background:#dce7df;flex:1;min-width:3px}.stageName{font-size:18px;color:#1e4d43;font-weight:800;margin-bottom:5px}.stageCopy{font-size:12px;line-height:1.9;color:#5e716b;min-height:45px;margin:0 0 12px}.toolTray{border:1px dashed #a9cfc0;border-radius:16px;padding:12px;background:linear-gradient(135deg,#eef8ed,#f9faf0);min-height:113px;display:flex;align-items:center;gap:10px}.toolTray.noTool{border-style:solid;background:#f7f8f4;justify-content:center}.tool{touch-action:none;user-select:none;cursor:grab;flex:0 0 auto;background:#fff;border:1px solid #cde1d4;box-shadow:0 3px 12px #224b331b;border-radius:15px;width:94px;min-height:92px;padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#24554a}.tool svg{width:61px;height:64px;display:block;pointer-events:none}.tool span{font-weight:700;font-size:11px}.tool.is-dragging{opacity:.43}.toolHint{font-size:11px;color:#678078;line-height:1.7}.toolHint b{color:#315e4e}.finger{font-size:25px;display:block;color:#1e876e}.progressList{display:flex;gap:7px;margin-top:12px}.smallPill{border-radius:9px;padding:4px 9px;background:#f0f3ef;font-size:11px;color:#567266}.smallPill.complete{background:#d9f4df;color:#226943}.tip{font-size:11px;color:#a26739;background:#fff3df;border-radius:11px;padding:10px;margin-top:12px}
+.labstage{padding:12px;background:linear-gradient(180deg,#f7faf3,#eff3eb)}.stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;direction:ltr}.station{min-width:0;text-align:center;border:1px solid #d6e4db;border-radius:18px;background:linear-gradient(180deg,#fbfefb,#f1f7f3);padding:7px 4px 3px;overflow:hidden;direction:rtl;position:relative}.station.hot{background:linear-gradient(180deg,#fff9f3,#fff4ec);border-color:#f1dbc9}.stationTitle{font-size:clamp(12px,1.4vw,17px);font-weight:800;position:relative;z-index:2}.station.cold .stationTitle{color:#237b77}.station.hot .stationTitle{color:#ba6538}.stationVisual{position:relative;height:clamp(240px,29vw,358px);min-height:240px;touch-action:pan-y}.balloonObject{width:clamp(126px,14vw,174px);height:clamp(166px,20vw,232px);position:absolute;top:6px;left:50%;transform:translateX(-50%) translate(var(--shift-x,0px),var(--shift-y,0px));z-index:4;touch-action:none;user-select:none;filter:drop-shadow(0 4px 4px #113c2f15)}.balloonObject:focus{outline:none}.balloonObject.grabbing{cursor:grabbing;z-index:10;filter:drop-shadow(0 8px 10px #153d2d36)}.balloonObject.target{filter:drop-shadow(0 0 8px #63cdad)}.balloonObject svg{width:100%;height:100%;overflow:visible}.balloonObject.immersed{top:calc(28% + 1px);z-index:4}.fullBalloon{transform-origin:90px 170px}.marker{fill:none;stroke:#2a4340;stroke-width:4;stroke-dasharray:5 3;opacity:0;stroke-linecap:round}.marker.hotmarker{stroke:#79482f}.marker.ready{opacity:.94}.tapeWrap{opacity:0;fill:none;stroke:#f0bd45;stroke-width:9;stroke-linecap:round;stroke-dasharray:7 4;filter:drop-shadow(0 1px 2px #6b4a1a)}.balloonObject.measuring .tapeWrap{opacity:1;animation:tapeWrap .8s ease both}.measureBadge{position:absolute;right:-9px;top:24%;color:#7d4f15;background:#fff2c5;padding:3px 7px;border-radius:8px;border:1px solid #f0c675;font-size:12px;white-space:nowrap;font-weight:800;box-shadow:0 4px 8px #523a1917;opacity:0;pointer-events:none}.balloonObject.shownMeasurement .measureBadge{opacity:1;animation:badge .4s ease both}
+.bath{position:absolute;left:4%;right:4%;bottom:7px;height:60%;z-index:1;pointer-events:none}.bath svg{height:100%;width:100%;display:block;overflow:visible}.bathLabel{font-weight:700;font-size:12px;margin:2px 0 7px;color:#578077}.hot .bathLabel{color:#aa6b48}.dropHelp{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%);font-weight:700;color:#4f8573;background:#fffeed;padding:4px 8px;border-radius:9px;z-index:6;font-size:11px;pointer-events:none;display:none}.station.dropMode .dropHelp{display:block}.station.hot.dropMode .dropHelp{color:#b57248}.station.immersedStation .dropHelp{display:none}
+.bubble{stroke:#fff;stroke-width:2;fill:#fff9df;fill-opacity:.36;animation:bubbling 3.2s linear infinite;transform-box:fill-box;transform-origin:center}.bubble:nth-child(2){animation-delay:-.9s;animation-duration:3.8s}.bubble:nth-child(3){animation-delay:-1.9s;animation-duration:4.1s}.bubble:nth-child(4){animation-delay:-2.7s;animation-duration:3.6s}.bubble:nth-child(5){animation-delay:-1.4s;animation-duration:3.1s}.steam{fill:none;stroke:#d6a28c;stroke-width:6;stroke-linecap:round;opacity:0;animation:steam 4s ease-in-out infinite}.steam:nth-child(2){animation-delay:-1.7s}.steam:nth-child(3){animation-delay:-2.8s}.steam:nth-child(4){animation-delay:-.6s}
+@keyframes bubbling{0%{transform:translateY(16px) scale(.5);opacity:0}18%{opacity:.8}80%{opacity:.65}100%{transform:translateY(-104px) scale(1.1);opacity:0}}@keyframes steam{0%{opacity:0;transform:translateY(10px)}22%{opacity:.45}85%{opacity:.22}100%{opacity:0;transform:translateY(-31px) translateX(8px)}}@keyframes tapeWrap{0%{stroke-dashoffset:85;opacity:0}50%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}@keyframes badge{from{transform:translateY(8px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sceneFoot{direction:ltr;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.liveMetric{direction:rtl;background:#fff;border:1px solid #dfe9df;border-radius:12px;padding:9px 12px;flex:1;min-width:160px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px;color:#58746b}.liveMetric strong{font-size:16px;color:#275b4f;direction:ltr;white-space:nowrap}
+.temperatures{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr}.tempBox{direction:rtl}.tempBox{border:1px solid #cde5df;border-radius:12px;background:#f1faf6;padding:12px}.tempBox.hot{background:#fff5eb;border-color:#f3dccc}.tempTop{display:flex;justify-content:space-between;gap:5px;font-size:12px;font-weight:700}.tempBox output{direction:ltr;color:#176f69}.tempBox.hot output{color:#b86a40}.tempBox input{display:block;width:100%;margin:13px 0 0;accent-color:#249a8f}.tempBox.hot input{accent-color:#d57a47}.tempBox small{font-size:10px;color:var(--muted)}
+.timerRow{display:flex;justify-content:space-between;align-items:center;gap:8px}.clock{font-size:30px;direction:ltr;font-weight:800;color:#1b5048}.timerTrack{height:9px;border-radius:20px;background:#edf0e8;overflow:hidden;margin:9px 0 13px}.timerFill{width:0;height:100%;background:linear-gradient(90deg,#3aad96,#f2b269)}.btn{border:0;border-radius:11px;padding:11px 12px;font-weight:700;background:#e7f1e8;color:#285b4c}.btn.primary{background:#198c7b;color:white}.btn.warm{background:#fff0d6;color:#8d542d}.timerButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.timerButtons #start{grid-column:1/-1}.outcome{line-height:1.9;font-size:12px;background:#ecf7ee;border-radius:12px;padding:11px;color:#366957;margin-top:12px}
+.tablewrap{overflow-x:auto}table{border-collapse:separate;border-spacing:0;width:100%;min-width:400px;text-align:right;font-size:12px}th{background:#eaf4ec;font-weight:800;color:#285c4c}td,th{padding:12px 9px;border-bottom:1px solid #e4ebe4}td{background:#fff}td.val{text-align:center;direction:ltr;font-weight:800;font-variant-numeric:tabular-nums;color:#2b5f51}td.positive{color:#b35e35}td.negative{color:#287e76}.footnote{font-size:11px;color:#758078;line-height:1.9;margin-top:9px}.science{font-size:12px;line-height:2;color:#4e665d}.science strong{color:#256c5c}
+.dragGhost{position:fixed;left:0;top:0;z-index:2000;pointer-events:none;display:grid;place-items:center;width:74px;height:78px;transform:translate(-50%,-50%);background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 3px #17392c55)}.dragGhost svg{width:55px;height:60px}.flash{animation:flash .65s ease}@keyframes flash{50%{filter:drop-shadow(0 0 15px #69d5b6)}}
+.footer{text-align:center;font-size:11px;color:#84918a;padding:13px 0 5px}
+@media(min-width:1550px){.workspace{grid-template-columns:minmax(0,1fr) 365px}.stationVisual{height:400px}.balloonObject{width:180px;height:240px}}
+@media(max-width:950px){.workspace{display:flex;flex-direction:column}.sidebar,.content{display:contents}.prep{order:0;width:100%}.sceneCard{order:1;width:100%}.temperatureCard{order:2;width:100%}.timerCard{order:3;width:100%}.tableCard{order:4;width:100%}.scienceCard{order:5;width:100%}.stationVisual{height:300px}.stepDot{height:32px;width:32px}}
+@media(max-width:570px){.app{padding:0 0 9px}.hero{border-radius:0;padding:12px 15px}.hero h1{font-size:16px}.reset{padding:9px 11px;font-size:12px}.purpose{margin:9px 12px}.card{border-radius:0;box-shadow:none;border-left:0;border-right:0}.cardhead{padding:12px 14px}.cardbody{padding:12px 13px}.workspace,.content,.sidebar{gap:9px}.labstage{padding:7px}.stations{gap:5px}.station{padding:5px 2px 2px;border-radius:11px}.stationTitle{font-size:12px}.stationVisual{height:260px;min-height:260px}.balloonObject{width:116px;height:155px}.bath{height:57%;left:1%;right:1%;bottom:7px}.bathLabel{font-size:11px}.sceneFoot{gap:5px}.liveMetric{min-width:0;padding:7px;gap:3px;font-size:10px}.liveMetric strong{font-size:12px}.temperatures{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.tempBox{padding:9px 7px}.tempTop{font-size:10px;flex-wrap:wrap}.tempBox input{margin-top:9px}.toolTray{min-height:95px}.tool{min-height:76px;width:81px}.tool svg{height:50px;width:50px}.stepDot{width:28px;height:28px}.stageName{font-size:16px}.tablewrap{margin-inline:-4px}}
+@media(max-width:355px){.stationVisual{height:245px}.balloonObject{width:105px;height:142px}.hero h1{font-size:14px}.hero{gap:7px}.reset{padding:8px 6px}.liveMetric{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.bubble,.steam{animation-duration:9s}.flash{animation:none}}
+
+.heroActions{display:flex;align-items:center;gap:8px;flex-shrink:0}.soundToggle{background:#2e6760;color:#ecfff8;border:1px solid #61978a;border-radius:12px;padding:10px 12px;font-weight:700;white-space:nowrap}.soundToggle[aria-pressed="false"]{opacity:.7}
+/* The tape stays long enough for reading, then vanishes smoothly. */
+.balloonObject.measureFading .tapeWrap{animation:none!important;opacity:0!important;transition:opacity .52s ease}
+.balloonObject.measureFading .measureBadge{animation:none!important;opacity:0!important;transition:opacity .52s ease}
+#coldWaterTop{transition:cy .12s linear,rx .12s linear}
+.coldWaterRipple{fill:none;stroke:#77bfbf;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}.coldWaterRipple.active{animation:cold-ripple 2s ease-in-out infinite}
+.coldLevelArrow{stroke:#218d9a;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .35s ease}
+.coldLevelNotice{display:inline-block;margin-inline-start:8px;font-size:11px;color:#167e8e;opacity:0;transform:translateY(-4px);transition:opacity .35s,transform .35s}
+.coldLevelNotice.visible{opacity:1;transform:translateY(0)}
+@keyframes cold-ripple{0%{transform:scaleX(.9);opacity:.12}50%{transform:scaleX(1);opacity:.6}100%{transform:scaleX(.9);opacity:.12}}
+@media(max-width:570px){.heroActions{gap:4px}.soundToggle{padding:8px 5px;font-size:11px}.reset{padding:8px 6px}.hero{gap:6px}.coldLevelNotice{font-size:9px;margin-inline-start:2px}}
+
+.waterFront{position:absolute;left:4%;right:4%;bottom:7px;height:60%;z-index:5;pointer-events:none;overflow:visible}
+.waterFront svg{width:100%;height:100%;display:block;overflow:visible}
+.waterFront .frontFill{stroke:none;opacity:.23}
+.waterFront.coldFront .frontFill{fill:#71ccda}
+.waterFront.hotFront .frontFill{fill:#f8b584;opacity:.20}
+.waterFront .frontWaterline{fill:none;stroke:#e9fcfc;stroke-width:3.8;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 1px 2px #5ca9ab44)}
+.waterFront.hotFront .frontWaterline{stroke:#fff0dd}
+.waterFront .frontRipple{fill:none;stroke:#f9ffff;stroke-width:3;opacity:.55;animation:water-overlay-ripple 3.4s ease-in-out infinite}
+.waterFront.hotFront .frontRipple{stroke:#ffedda}
+.balloonObject.immersed{top:42%;transform:translateX(-50%) translate(var(--shift-x,0px),calc(var(--shift-y,0px) + var(--depth-adjust,0px)));z-index:3;}
+.balloonObject.immersed .fullBalloon>path:last-child{opacity:.16}
+/* While dragging, the balloon stays above the water surface and accepts touch events. */
+.balloonObject.grabbing{z-index:11}
+@keyframes water-overlay-ripple{0%,100%{opacity:.18;stroke-width:2}50%{opacity:.7;stroke-width:4}}
+@media(max-width:570px){.waterFront{height:57%;left:1%;right:1%}}
+@media(prefers-reduced-motion:reduce){.frostSpark,.iceGlint,.frontRipple{animation:none!important}}
+
+/* Near-zero water: condensation frost on the glass, then thin ice at exactly 0 C.
+   No steam, blue eddies, or rising particles in the cold bath. */
+#coldBath .coldFrostGlass{transition:opacity .28s linear}
+.frostEdge{fill:none;stroke:#f7ffff;stroke-width:12;stroke-linecap:round;opacity:.92;filter:drop-shadow(0 0 3px #83bace)}
+.frostFeather{fill:none;stroke:#d5f6ff;stroke-width:3.2;stroke-linecap:round;opacity:.95}
+.frostSpark{fill:none;stroke:#ffffff;stroke-width:2.6;stroke-linecap:round;animation:frost-twinkle 3.4s ease-in-out infinite}
+.frostSpark:nth-child(2n){animation-delay:-1.6s}
+.coldIceSurface{transition:opacity .42s ease-out;transform-box:view-box;transform-origin:center;}
+.iceSheet{stroke:#eafbff;stroke-width:2;filter:drop-shadow(0 0 5px #9ddbec)}
+.icePlate{fill:#faffff;fill-opacity:.75;stroke:#9fc9da;stroke-width:1.5;stroke-linejoin:round;transform-origin:center;animation:ice-glisten 3.2s ease-in-out infinite}
+.icePlate:nth-child(2n){fill:#d9f1fa;fill-opacity:.9}
+.iceVeins{fill:none;stroke:#85bed0;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.83}
+.iceGlint{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;animation:frost-twinkle 2.6s ease-in-out infinite}
+.coldFreezingNotice{display:inline-block;margin-inline-start:7px;color:#2782a4;font-size:10.5px;white-space:normal;transition:opacity .22s}
+.station.cold.freezing .coldFront .frontRipple,.station.cold.freezing .coldWaterRipple{animation:none!important;opacity:0!important}
+.station.cold.freezing .coldFront .frontWaterline{opacity:.22}
+/* Ice visibly grows outward from a nucleus after reaching the freezing point. */
+.station.cold.freezing .iceSheet,.station.cold.freezing .iceWaterBoundary,.station.cold.freezing #icePlateGroup,.station.cold.freezing .iceVeins{transform-box:fill-box;transform-origin:center;animation:freeze-spread 2.8s cubic-bezier(.22,.78,.26,1) both}
+.station.cold.freezing #icePlateGroup{animation-delay:.28s;animation-duration:2.9s}
+.station.cold.freezing .iceVeins{animation-delay:1.1s;animation-duration:2.4s}
+@keyframes freeze-spread{0%{transform:scaleX(.08);opacity:.05}42%{opacity:.75}100%{transform:scaleX(1);opacity:1}}
+@keyframes frost-twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes ice-glisten{0%,100%{fill-opacity:.75}50%{fill-opacity:.95}}
+@media(prefers-reduced-motion:reduce){.frostSpark,.icePlate,.iceGlint,.station.cold.freezing .iceSheet,.station.cold.freezing .iceWaterBoundary,.station.cold.freezing #icePlateGroup,.station.cold.freezing .iceVeins{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero"><div class="heroTitle"><small>مختبر العلوم التفاعلي · قانون شارل</small><h1>العلاقة بين حجم الغاز ودرجة حرارته عند ثبات الضغط</h1></div><div class="heroActions"><button type="button" class="soundToggle" id="soundToggle" aria-pressed="true" title="تشغيل أو كتم المؤثرات الصوتية">🔊 الصوت</button><button type="button" class="reset" id="reset">↻ إعادة التجربة</button></div></header>
+  <p class="purpose"><strong>الهدف:</strong> انفخ بالونين، ارسم دائرة على كل منهما، قِس المحيط قبل وضعهما في الماء البارد والساخن وبعده.</p>
+  <div class="workspace">
+    <main class="content">
+      <section class="card sceneCard">
+        <div class="cardhead"><h2>🧪 ساحة التجربة</h2><small id="sceneHint">استعمل المضخة لنفخ البالونين</small></div>
+        <div class="labstage">
+          <div class="stations">
+            <div class="station cold" id="coldStation" data-key="cold">
+              <div class="stationTitle" id="coldBalloonLabel">البالون الأول</div>
+              <div class="stationVisual">
+                <div class="bath" id="coldBath" aria-label="حمام الماء البارد">
+                  <svg viewBox="0 0 440 230" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="coldG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4eeed"/><stop offset="1" stop-color="#76c5c9"/></linearGradient><clipPath id="coldClip"><path d="M30 90 H410 L389 209 Q215 235 52 209 Z"/></clipPath></defs>
+                    <path d="M23 31 L417 31 L389 211 Q218 246 51 211 Z" fill="#f6ffff" stroke="#7bb3b7" stroke-width="6"/><path id="coldWaterFill" d="M30 90 H410 L389 209 Q215 235 52 209 Z" fill="url(#coldG)" opacity=".92"/><ellipse id="coldWaterTop" cx="220" cy="90" rx="189" ry="16" fill="#a0e3dd" opacity=".92"/><ellipse id="coldRipple" class="coldWaterRipple" cx="220" cy="90" rx="150" ry="7"/>
+                    <g id="coldFrostGlass" class="coldFrostGlass" pointer-events="none" opacity="0">
+                      <path class="frostEdge" d="M28 55 L54 188 Q67 205 87 207 M412 55 L387 192 Q376 209 351 212"/>
+                      <path class="frostFeather" d="M36 78 l17 12 M40 115 l20 13 M48 145 l21 11 M405 75 l-18 12 M401 117 l-19 13 M394 150 l-17 10"/>
+                      <g class="frostSpark" transform="translate(48 84)"><path d="M-9 0H9 M0 -9V9 M-6 -6L6 6 M-6 6L6 -6"/></g>
+                      <g class="frostSpark" transform="translate(391 110)"><path d="M-8 0H8 M0 -8V8 M-6 -6L6 6 M-6 6L6 -6"/></g>
+                      <g class="frostSpark" transform="translate(63 171)"><path d="M-7 0H7 M0 -7V7 M-5 -5L5 5 M-5 5L5 -5"/></g>
+                      <g class="frostSpark" transform="translate(378 180)"><path d="M-7 0H7 M0 -7V7 M-5 -5L5 5 M-5 5L5 -5"/></g>
+                    </g><path id="coldLevelArrow" class="coldLevelArrow" d="M387 88 V98 L381 92 M387 98 L393 92"/><ellipse cx="220" cy="31" rx="198" ry="18" fill="none" stroke="#7db6b8" stroke-width="6"/><path d="M65 57 L82 203" stroke="#fff" opacity=".83" stroke-width="13"/>
+                  </svg>
+                </div>
+                <div class="dropHelp">ضع البالون هنا ↓</div>
+                <div class="balloonObject" id="coldBalloon" data-key="cold" role="img" aria-label="البالون الأول"><svg viewBox="0 0 180 220" aria-hidden="true"><defs><radialGradient id="coldRubber" cx="34%" cy="25%"><stop stop-color="#c6fff3"/><stop offset=".38" stop-color="#66d1b9"/><stop offset="1" stop-color="#218f78"/></radialGradient></defs>
+                    <path class="deflatedBalloon" d="M87 154 C64 134 75 121 88 128 C102 121 113 136 94 154 L96 172 L84 172Z" fill="#2a9c83" stroke="#267b6b" stroke-width="3"/><path class="deflateString" d="M91 170 Q85 187 95 204" stroke="#51786e" stroke-width="2" fill="none"/>
+                    <g class="fullBalloon" id="coldFull" transform="translate(90 170) scale(0)"><ellipse cx="0" cy="-77" rx="55" ry="72" fill="url(#coldRubber)" stroke="#318d7c" stroke-width="2"/><ellipse cx="-18" cy="-113" rx="11" ry="22" fill="#fff" opacity=".31"/><path d="M-8 -8 L0 2 L8 -8Z" fill="#248c77"/><path d="M0 2 Q-13 24 4 41" stroke="#4a7269" stroke-width="2" fill="none"/><ellipse class="marker" id="coldMark" cx="0" cy="-77" rx="54" ry="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><ellipse class="tapeWrap" cx="0" cy="-77" rx="58" ry="29" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>
+                  </svg><div class="measureBadge" id="coldBadge">30.0 سم</div></div>
+                <div class="waterFront coldFront" aria-hidden="true">
+                  <svg viewBox="0 0 440 230" preserveAspectRatio="none">
+                    <path id="coldFrontFill" class="frontFill" d="M30 90 H410 L389 209 Q215 235 52 209 Z"/>
+                    <path id="coldFrontLine" class="frontWaterline" d="M31 90 Q125 95 220 90 T409 90"/>
+                    <ellipse id="coldFrontRipple" class="frontRipple" cx="220" cy="90" rx="120" ry="5"/>
+                    <g id="coldIceSurface" class="coldIceSurface" aria-hidden="true" opacity="0" pointer-events="none">
+                      <defs><linearGradient id="freezeSheetG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9ffff" stop-opacity=".96"/><stop offset=".52" stop-color="#e1f8ff" stop-opacity=".92"/><stop offset="1" stop-color="#c4eaf2" stop-opacity=".84"/></linearGradient></defs>
+                      <ellipse class="iceSheet" cx="220" cy="90" rx="182" ry="13.5" fill="url(#freezeSheetG)"/>
+                      <ellipse class="iceWaterBoundary" cx="220" cy="90" rx="182" ry="13.5" fill="none" stroke="#91ccdf" stroke-width="2.6"/>
+                      <g id="icePlateGroup"><polygon class="icePlate" points="72.5,89.0 77.3,84.6 86.9,83.0 97.0,85.8 98.0,90.0 91.0,94.4 79.7,93.9" style="--ice-order:0;animation-delay:0.00s"/><polygon class="icePlate" points="103.3,91.0 110.1,85.1 123.7,83.0 138.0,86.7 139.4,92.4 129.5,98.2 113.5,97.6" style="--ice-order:1;animation-delay:0.15s"/><polygon class="icePlate" points="145.9,86.0 152.1,79.3 164.5,77.0 177.5,81.1 178.7,87.5 169.8,94.1 155.2,93.4" style="--ice-order:2;animation-delay:0.30s"/><polygon class="icePlate" points="186.2,91.0 194.2,85.1 210.2,83.0 227.0,86.7 228.6,92.4 217.0,98.2 198.2,97.6" style="--ice-order:3;animation-delay:0.45s"/><polygon class="icePlate" points="239.8,86.0 246.8,79.3 260.8,77.0 275.5,81.1 276.9,87.5 266.8,94.1 250.3,93.4" style="--ice-order:4;animation-delay:0.60s"/><polygon class="icePlate" points="288.8,91.0 295.8,85.8 309.8,84.0 324.5,87.2 325.9,92.2 315.8,97.3 299.3,96.7" style="--ice-order:5;animation-delay:0.75s"/><polygon class="icePlate" points="335.4,89.0 341.0,83.8 352.2,82.0 364.0,85.2 365.1,90.2 357.0,95.3 343.8,94.7" style="--ice-order:6;animation-delay:0.90s"/><polygon class="icePlate" points="101.6,82.0 105.2,79.0 112.4,78.0 120.0,79.8 120.7,82.7 115.5,85.6 107.0,85.3" style="--ice-order:7;animation-delay:0.00s"/><polygon class="icePlate" points="165.4,97.0 171.4,93.3 183.4,92.0 196.0,94.3 197.2,97.8 188.5,101.5 174.4,101.1" style="--ice-order:8;animation-delay:0.15s"/><polygon class="icePlate" points="233.0,99.0 238.4,95.3 249.2,94.0 260.5,96.3 261.6,99.8 253.8,103.5 241.1,103.1" style="--ice-order:9;animation-delay:0.30s"/><polygon class="icePlate" points="301.5,81.0 306.3,77.3 315.9,76.0 326.0,78.3 327.0,81.8 320.0,85.5 308.7,85.1" style="--ice-order:10;animation-delay:0.45s"/><polygon class="icePlate" points="365.2,92.0 367.8,89.0 373.0,88.0 378.5,89.8 379.0,92.7 375.2,95.6 369.1,95.3" style="--ice-order:11;animation-delay:0.60s"/></g>
+                      <path class="iceVeins" d="M73 90 L110 86 L123 91 L157 85 L173 90 L205 89 L222 83 L245 92 L275 86 L310 91 L334 88 L364 93
+M140 89 l-8 6 M163 85 l3 -8 M216 86 l-5 -6 M244 91 l5 7 M281 86 l3 -7 M330 87 l7 -6"/>
+                      <path class="iceGlint" d="M84 84 l12 -3 M200 83 l15 -3 M336 94 l14 0"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="bathLabel">❄ الحمّام البارد <span id="coldLevelNotice" class="coldLevelNotice" aria-live="off">↓ انخفاض المنسوب</span><span id="coldFreezingNotice" class="coldFreezingNotice" aria-live="polite"></span></div>
+            </div>
+            <div class="station hot" id="hotStation" data-key="hot">
+              <div class="stationTitle" id="hotBalloonLabel">البالون الثاني</div>
+              <div class="stationVisual">
+                <div class="bath" id="hotBath" aria-label="حمام الماء الساخن">
+                  <svg viewBox="0 0 440 230" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hotG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe4bd"/><stop offset="1" stop-color="#efad91"/></linearGradient><clipPath id="hotClip"><path d="M30 90 H410 L389 209 Q215 235 52 209 Z"/></clipPath></defs>
+                    <path class="steam" data-heat-threshold="40" d="M98 17 Q74 -2 98 -23 Q117 -41 101 -65"/> <path class="steam" data-heat-threshold="52" d="M177 18 Q160 -1 183 -23 Q196 -40 184 -62"/> <path class="steam" data-heat-threshold="64" d="M274 19 Q253 1 274 -26 Q289 -42 279 -64"/> <path class="steam" data-heat-threshold="76" d="M356 17 Q338 -2 359 -22 Q371 -37 360 -58"/> <path class="steam" data-heat-threshold="49" d="M134 21 Q121 1 141 -20 Q157 -39 146 -60"/> <path class="steam" data-heat-threshold="68" d="M224 20 Q207 2 231 -21 Q244 -39 229 -60"/> <path class="steam" data-heat-threshold="83" d="M314 18 Q298 0 315 -18 Q328 -40 319 -62"/> <path class="steam" data-heat-threshold="88" d="M397 19 Q381 -2 396 -20 Q412 -39 401 -60"/>
+                    <path d="M23 31 L417 31 L389 211 Q218 246 51 211 Z" fill="#fffdfa" stroke="#cba18d" stroke-width="6"/><path d="M30 90 H410 L389 209 Q215 235 52 209 Z" fill="url(#hotG)" opacity=".93"/>
+                    <g clip-path="url(#hotClip)"><circle class="bubble" data-heat-threshold="40" cx="104" cy="195" r="6"/><circle class="bubble" data-heat-threshold="53" cx="171" cy="198" r="9"/><circle class="bubble" data-heat-threshold="59" cx="242" cy="195" r="6"/><circle class="bubble" data-heat-threshold="67" cx="307" cy="192" r="8"/><circle class="bubble" data-heat-threshold="72" cx="371" cy="198" r="5"/><circle class="bubble" data-heat-threshold="43" cx="76" cy="174" r="5"/><circle class="bubble" data-heat-threshold="48" cx="135" cy="208" r="6"/><circle class="bubble" data-heat-threshold="52" cx="200" cy="213" r="5"/><circle class="bubble" data-heat-threshold="58" cx="281" cy="202" r="8"/><circle class="bubble" data-heat-threshold="62" cx="341" cy="179" r="4"/><circle class="bubble" data-heat-threshold="68" cx="112" cy="209" r="4"/><circle class="bubble" data-heat-threshold="73" cx="156" cy="180" r="7"/><circle class="bubble" data-heat-threshold="77" cx="255" cy="208" r="5"/><circle class="bubble" data-heat-threshold="80" cx="327" cy="216" r="6"/><circle class="bubble" data-heat-threshold="83" cx="382" cy="175" r="4"/><circle class="bubble" data-heat-threshold="86" cx="221" cy="175" r="6"/><circle class="bubble" data-heat-threshold="88" cx="293" cy="217" r="5"/><circle class="bubble" data-heat-threshold="90" cx="360" cy="209" r="7"/></g>
+                    <ellipse cx="220" cy="90" rx="189" ry="16" fill="#ffd6aa" opacity=".92"/><ellipse cx="220" cy="31" rx="198" ry="18" fill="none" stroke="#d1aa96" stroke-width="6"/><path d="M65 57 L82 203" stroke="#fff" opacity=".83" stroke-width="13"/>
+                  </svg>
+                </div>
+                <div class="dropHelp">ضع البالون هنا ↓</div>
+                <div class="balloonObject" id="hotBalloon" data-key="hot" role="img" aria-label="البالون الثاني"><svg viewBox="0 0 180 220" aria-hidden="true"><defs><radialGradient id="hotRubber" cx="34%" cy="25%"><stop stop-color="#ffe5b2"/><stop offset=".38" stop-color="#f5aa65"/><stop offset="1" stop-color="#dc793f"/></radialGradient></defs>
+                    <path class="deflatedBalloon" d="M87 154 C64 134 75 121 88 128 C102 121 113 136 94 154 L96 172 L84 172Z" fill="#e88d4f" stroke="#bc6539" stroke-width="3"/><path class="deflateString" d="M91 170 Q85 187 95 204" stroke="#92715b" stroke-width="2" fill="none"/>
+                    <g class="fullBalloon" id="hotFull" transform="translate(90 170) scale(0)"><ellipse cx="0" cy="-77" rx="55" ry="72" fill="url(#hotRubber)" stroke="#c7783f" stroke-width="2"/><ellipse cx="-18" cy="-113" rx="11" ry="22" fill="#fff" opacity=".31"/><path d="M-8 -8 L0 2 L8 -8Z" fill="#c4753d"/><path d="M0 2 Q-13 24 4 41" stroke="#947258" stroke-width="2" fill="none"/><ellipse class="marker hotmarker" id="hotMark" cx="0" cy="-77" rx="54" ry="25" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><ellipse class="tapeWrap" cx="0" cy="-77" rx="58" ry="29" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></g>
+                  </svg><div class="measureBadge" id="hotBadge">30.0 سم</div></div>
+                <div class="waterFront hotFront" aria-hidden="true">
+                  <svg viewBox="0 0 440 230" preserveAspectRatio="none">
+                    <path  class="frontFill" d="M30 90 H410 L389 209 Q215 235 52 209 Z"/>
+                    <path  class="frontWaterline" d="M31 90 Q125 95 220 90 T409 90"/>
+                    <ellipse  class="frontRipple" cx="220" cy="90" rx="120" ry="5"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="bathLabel">♨ الحمّام الساخن</div>
+            </div>
+          </div>
+          <div class="sceneFoot"><div class="liveMetric"><span>❄ محيط الدائرة الأولى</span><strong id="coldLive">—</strong></div><div class="liveMetric"><span>♨ محيط الدائرة الثانية</span><strong id="hotLive">—</strong></div></div>
+        </div>
+      </section>
+      <section class="card temperatureCard"><div class="cardhead"><h2>🌡️ درجة حرارة الماء</h2><small>يمكن التعديل قبل تشغيل المؤقّت</small></div><div class="cardbody"><div class="temperatures"><label class="tempBox"><div class="tempTop"><span>❄ الماء البارد</span><output id="coldTempOut">10°C</output></div><input type="range" id="coldTemp" min="0" max="24" value="10"><small>0–24 °C</small></label><label class="tempBox hot"><div class="tempTop"><span>♨ الماء الساخن</span><output id="hotTempOut">70°C</output></div><input type="range" id="hotTemp" min="40" max="90" value="70"><small>40–90 °C</small></label></div></div></section>
+      <section class="card tableCard"><div class="cardhead"><h2>📏 جدول القياسات والملاحظات</h2><small>محيط الدائرة (سم)</small></div><div class="cardbody"><div class="tablewrap"><table><thead><tr><th>البالون</th><th>قبل الغمر</th><th>بعد الغمر</th><th>التغيّر</th></tr></thead><tbody><tr><td>❄ البالون الأول</td><td class="val" id="coldBefore">—</td><td class="val" id="coldAfter">—</td><td class="val" id="coldDiff">—</td></tr><tr><td>♨ البالون الثاني</td><td class="val" id="hotBefore">—</td><td class="val" id="hotAfter">—</td><td class="val" id="hotDiff">—</td></tr></tbody></table></div><p class="footnote">تظهر القيم عندما تُحكم شريط القياس حول الدائرة. جميع القياسات افتراضية ويعتمد الحساب على قانون شارل عند ثبات الضغط.</p><div id="conclusion" class="outcome" hidden></div></div></section>
+    </main>
+    <aside class="sidebar">
+      <section class="card prep"><div class="cardhead"><h2>🎈 محطة التجهيز</h2><small id="stepCount">الخطوة 1 من 6</small></div><div class="cardbody">
+        <div class="steps" id="steps" aria-label="مراحل التجربة"><span class="stepDot active">1</span><span class="stepLine"></span><span class="stepDot">2</span><span class="stepLine"></span><span class="stepDot">3</span><span class="stepLine"></span><span class="stepDot">4</span><span class="stepLine"></span><span class="stepDot">5</span><span class="stepLine"></span><span class="stepDot">6</span></div>
+        <div class="stageName" id="stepName">1. نفخ البالونين</div><p class="stageCopy" id="stepCopy">اسحب المضخة من صندوق الأدوات وأفلت رأسها على البالون الأول، ثم كرّر مع الثاني.</p>
+        <div class="toolTray" id="toolTray"><div class="tool" id="tool" tabindex="0" role="button" aria-label="اسحب المضخة إلى أحد البالونين">
+           <svg id="toolGraphic" viewBox="0 0 84 84" aria-hidden="true"></svg><span id="toolLabel">المضخة</span>
+        </div><div class="toolHint" id="toolHint"><b>اسحب وأفلت</b><br>قَرِّب رأس المضخة من بالون غير منفوخ</div></div>
+        <div class="progressList"><span class="smallPill" id="pillCold">البالون الأول ◯</span><span class="smallPill" id="pillHot">البالون الثاني ◯</span></div>
+        <div class="tip" id="toolTip">💡 لا تحتاج إلى الضغط على زر النفخ؛ ستنتفخ البالونات عند استخدام المضخة.</div>
+      </div></section>
+      <section class="card timerCard"><div class="cardhead"><h2>⏱️ تشغيل التجربة</h2><small>10 دقائق افتراضية</small></div><div class="cardbody"><div class="status" id="status" role="status" aria-live="polite">ابدأ بنقل المضخة إلى البالون الأول.</div><div class="timerRow" style="margin-top:13px"><span class="note">الزمن المنقضي</span><strong class="clock" id="clock">00:00</strong></div><div class="timerTrack"><div class="timerFill" id="timerFill"></div></div><div class="timerButtons"><button id="start" class="btn primary" disabled>▶ ابدأ التسخين والتبريد</button><button id="pause" class="btn" disabled>Ⅱ إيقاف مؤقت</button><button id="speed" class="btn warm">⚡ السرعة ×20</button></div><div class="note" style="margin-top:12px">يُكبَّر التغيّر البصري في أحجام البالونات ليسهل تمييزه. تُحسب قيم المحيط باستخدام درجة الحرارة بالكلفن.</div></div></section>
+      <section class="card scienceCard"><div class="cardhead"><h2>🔍 تفسير علمي</h2></div><div class="cardbody science">عند ثبات الضغط وكمية الغاز، <strong>يتناسب حجم الغاز طرديًا مع درجة حرارته المطلقة</strong>. لا تتغير القياسات قبل التسخين أو التبريد، ثم ينقص محيط الدائرة في البارد ويزداد في الساخن. <strong>V₂/V₁ = T₂/T₁</strong>.</div></section>
+    </aside>
+  </div>
+  <footer class="footer">محاكاة تعليمية تفاعلية • تبدأ محاكاة تكوّن الجليد عند 0°C فقط • الماء الساخن تحت إشراف المعلم</footer>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const INITIAL_TEMP = 25, INITIAL_CIRC = 30, TOTAL = 600;
+const names = { cold:'البالون الأول', hot:'البالون الثاني' };
+
+// All sound is synthesized locally with Web Audio and can be muted.
+let soundOn=true, audioCtx=null, noiseBuffer=null, lastScratch=0, lastSlider=0;
+function audioEngine(){
+ if(!soundOn)return null;
+ try{
+  if(!audioCtx){const Klass=window.AudioContext||window.webkitAudioContext;if(!Klass)return null;audioCtx=new Klass();}
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  return audioCtx;
+ }catch(_){return null}
+}
+function soundTone(freq=440, length=.16, volume=.06, shape='sine', endFreq=null){
+ const ctx=audioEngine();if(!ctx)return;
+ try{const osc=ctx.createOscillator(),g=ctx.createGain();const t=ctx.currentTime;
+ osc.type=shape;osc.frequency.setValueAtTime(freq,t);if(endFreq)osc.frequency.exponentialRampToValueAtTime(Math.max(40,endFreq),t+length);
+ g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(Math.max(.002,volume),t+.015);g.gain.exponentialRampToValueAtTime(.001,t+length);
+ osc.connect(g).connect(ctx.destination);osc.start(t);osc.stop(t+length+.02);
+ }catch(_){}
+}
+function soundNoise(length=.15,volume=.035,frequency=800,filterType='lowpass'){
+ const ctx=audioEngine();if(!ctx)return;
+ try{
+  if(!noiseBuffer){noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate),ctx.sampleRate);const a=noiseBuffer.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+  const src=ctx.createBufferSource(),g=ctx.createGain(),filter=ctx.createBiquadFilter(),t=ctx.currentTime;
+  src.buffer=noiseBuffer;filter.type=filterType;filter.frequency.value=frequency;
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(volume,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+length);
+  src.connect(filter).connect(g).connect(ctx.destination);src.start(t,Math.random()*.5,length+.01);src.stop(t+length+.02);
+ }catch(_){}
+}
+function soundFX(which){if(!soundOn)return;
+ const now=performance.now();
+ switch(which){
+  case 'pickup':soundTone(365,.07,.025,'triangle',420);break;
+  case 'pump':soundNoise(.5,.075,720);soundTone(180,.25,.045,'triangle',110);break;
+  case 'inflateDone':soundTone(520,.16,.045,'sine',750);break;
+  case 'pen':if(now-lastScratch<85)return;lastScratch=now;soundNoise(.075,.018,2200,'highpass');break;
+  case 'drawDone':soundTone(710,.13,.05,'sine',850);break;
+  case 'tape':soundNoise(.12,.026,900);soundTone(405,.22,.055,'triangle',610);break;
+  case 'measure':soundTone(630,.15,.055,'sine',880);break;
+  case 'splash':soundNoise(.33,.075,450);soundTone(235,.18,.038,'sine',120);break;
+  case 'start':soundTone(390,.17,.04,'sine',570);break;
+  case 'pause':soundTone(430,.16,.038,'sine',250);break;
+  case 'click':soundTone(550,.065,.025,'triangle');break;
+  case 'slider':if(now-lastSlider<160)return;lastSlider=now;soundTone(370,.045,.017,'sine');break;
+ }
+}
+$('soundToggle').addEventListener('click',()=>{
+ soundOn=!soundOn;$('soundToggle').setAttribute('aria-pressed',String(soundOn));$('soundToggle').textContent=soundOn?'🔊 الصوت':'🔇 مكتوم';if(soundOn)soundFX('click');
+});
+function updateHotEffects(){
+ const t=val('hot'),heat=clamp((t-40)/50,0,1);
+ const bath=$('hotBath');
+ bath.querySelectorAll('[data-heat-threshold]').forEach((e,i)=>{
+  e.style.display=(t>=Number(e.dataset.heatThreshold))?'':'none';
+  if(e.classList.contains('bubble')){
+    e.style.animationDuration=(4.2-heat*2.15+(i%4)*.24).toFixed(2)+'s';
+    e.style.animationDelay=(-i*.41).toFixed(2)+'s';
+  }else{
+    e.style.animationDuration=(5.9-heat*2.5+(i%3)*.3).toFixed(2)+'s';
+    e.style.animationDelay=(-i*.67).toFixed(2)+'s';
+    e.style.strokeWidth=(3.5+heat*4).toFixed(2);
+  }
+ });
+ bath.style.setProperty('--heat',heat.toFixed(3));
+}
+function updateColdEffects(){
+ const t=val('cold');
+ const station=$('coldStation');
+ const chilled=clamp((8-t)/8,0,1);
+ // Above 0 C the bath is still liquid; exterior frost intensifies as it approaches zero.
+ const atFreezing=t<=0;
+ const frost=$('coldFrostGlass');
+ frost.style.opacity=(chilled*.91).toFixed(3);
+ const ice=$('coldIceSurface');
+ ice.style.opacity=atFreezing?'1':'0';
+ station.classList.toggle('freezing',atFreezing);
+ // Make the liquid visibly colder near 0 C without showing fake cold 'steam'.
+ $('coldWaterTop').setAttribute('fill',atFreezing?'#c5ecf5':t<=4?'#9bd9e9':'#a0e3dd');
+ $('coldFrontFill').setAttribute('fill',atFreezing?'#8cbfdd':t<=4?'#80cada':'#71ccda');
+ const label=$('coldFreezingNotice');
+ label.textContent=atFreezing?'🧊 بدء تكوّن جليد رقيق':t<=4?'❄ يقترب من التجمد':'';
+}
+function updateColdLevel(){
+ // A small visual water-level drop represents reduced displaced volume as the cooled balloon contracts.
+ const b=balloons.cold;
+ const cooling=b.immersed&&seconds>0?clamp((INITIAL_TEMP-b.temp)/25,0,1):0;
+ const delta=25*cooling,y=90+delta;
+ $('coldWaterFill').setAttribute('d',`M${(30+delta*.12).toFixed(1)} ${y.toFixed(1)} H${(410-delta*.12).toFixed(1)} L389 209 Q215 235 52 209 Z`);
+ $('coldWaterTop').setAttribute('cy',y.toFixed(1));
+ $('coldFrontFill').setAttribute('d',`M${(30+delta*.12).toFixed(1)} ${y.toFixed(1)} H${(410-delta*.12).toFixed(1)} L389 209 Q215 235 52 209 Z`);
+ $('coldFrontLine').setAttribute('d',`M${(31+delta*.12).toFixed(1)} ${y.toFixed(1)} Q125 ${(y+5).toFixed(1)} 220 ${y.toFixed(1)} T${(409-delta*.12).toFixed(1)} ${y.toFixed(1)}`);
+ $('coldFrontRipple').setAttribute('cy',y.toFixed(1));
+ $('coldIceSurface').setAttribute('transform',`translate(0 ${(y-90).toFixed(2)})`);
+ $('coldWaterTop').setAttribute('rx',(189-delta*.14).toFixed(1));
+ $('coldRipple').setAttribute('cy',y.toFixed(1));
+ $('coldRipple').classList.toggle('active',cooling>.03);
+ const arrow=$('coldLevelArrow');arrow.style.opacity=cooling>.09?'1':'0';
+ arrow.setAttribute('d',`M387 88 V${(y+1).toFixed(1)} M380 ${(y-6).toFixed(1)} L387 ${(y+2).toFixed(1)} L394 ${(y-6).toFixed(1)}`);
+ $('coldLevelNotice').classList.toggle('visible',cooling>.09);
+}
+
+const stages = [
+  {name:'نفخ البالونين',desc:'اسحب المضخة من صندوق الأدوات وأفلت رأسها على البالون الأول، ثم كرّر مع الثاني.',kind:'pump',help:'قَرِّب المضخة من البالون ثم أفلتها',tip:'عندما تلمس المضخة بالونًا فارغًا، يبدأ بالانتفاخ بحركة تدريجية.'},
+  {name:'رسم الدائرتين',desc:'اسحب القلم من صندوق الأدوات وحرّكه فوق كل بالون منفوخ لرسم خط الدائرة.',kind:'pen',help:'مرّر القلم فوق البالون حتى تكتمل الدائرة',tip:'كلما تحرك القلم فوق سطح البالون، يظهر المزيد من الخط المنقط.'},
+  {name:'قياس المحيط أولًا',desc:'اسحب شريط القياس المرن إلى الدائرة على كل بالون؛ سيُلف الشريط حولها ويُسجَّل المحيط.',kind:'tape',help:'أفلت الشريط المرن على كل دائرة',tip:'سجِّل قياسات البالونين قبل وضعهما في الماء.'},
+  {name:'غمر البالونين',desc:'اسحب البالون الأول إلى حوض الماء البارد، والبالون الثاني إلى حوض الماء الساخن.',kind:null,help:'امسك كل بالون واسحبه داخل الحمّام الذي تحته',tip:'تختفي تسمية البالون أثناء سحبه، ويستقر داخل الحوض عند إفلاته.'},
+  {name:'الانتظار وملاحظة التغيّر',desc:'بعد غمر البالونين، شغّل المؤقّت وشاهد الانكماش والتمدد تدريجيًا خلال 10 دقائق افتراضية.',kind:null,help:'استخدم المؤقّت لبدء الملاحظة',tip:'تظهر الفقاعات والبخار في الحمّام الساخن، بينما يتكوّن جليد رقيق على سطح الماء البارد فقط عند 0°C.'},
+  {name:'القياس بعد الغمر',desc:'عاد شريط القياس. اسحبه إلى دائرة كل بالون لقياس المحيط النهائي، ثم قارن الأرقام في الجدول.',kind:'tape',help:'أفلت شريط القياس على كل دائرة بعد انتهاء الوقت',tip:'تُسجّل القيم النهائية تلقائيًا، ويمكنك إعادة التجربة عند الانتهاء.'}
+];
+const TOOL_SVG = {
+  pump:`<defs><linearGradient id="pumpBody" x1="0" x2="1"><stop stop-color="#66bfb2"/><stop offset="1" stop-color="#247b76"/></linearGradient></defs><rect x="26" y="28" width="32" height="47" rx="7" fill="url(#pumpBody)" stroke="#23685f" stroke-width="2"/><rect x="36" y="15" width="12" height="21" rx="3" fill="#a4b9b2"/><path d="M22 15 H62" fill="none" stroke="#315e57" stroke-width="7" stroke-linecap="round"/><path d="M42 41 L42 66" stroke="#b6f4df" stroke-width="3"/><path d="M55 69 Q71 76 75 59 Q80 48 82 52" fill="none" stroke="#456c63" stroke-width="4"/><circle cx="80" cy="53" r="4" fill="#e5bb70"/>`,
+  pen:`<g transform="rotate(-35 43 42)"><rect x="33" y="12" width="22" height="49" rx="5" fill="#397d83"/><rect x="33" y="12" width="22" height="11" rx="3" fill="#235057"/><rect x="38" y="26" width="6" height="31" fill="#a2d2d0" opacity=".75"/><path d="M33 61 L44 80 L55 61" fill="#e7ba81"/><path d="M40 73 L44 81 L48 73" fill="#344c4a"/></g>`,
+  tape:`<circle cx="38" cy="40" r="29" fill="#f1c84d" stroke="#b28228" stroke-width="3"/><circle cx="38" cy="40" r="14" fill="#fff3be" stroke="#c28d39" stroke-width="2"/><path d="M39 69 Q51 76 77 64" fill="none" stroke="#f5c948" stroke-width="11" stroke-linecap="round"/><path d="M41 70 L46 75 M53 71 L57 76 M65 68 L69 73" stroke="#8c6230" stroke-width="2"/><circle cx="38" cy="40" r="5" fill="#bd8d34"/>`
+};
+let stage=0, activeDrag=null, running=false, seconds=0, speed=20, lastFrame=null, finished=false, session=0;
+const balloons = Object.fromEntries(['cold','hot'].map(k=>[k,{
+  key:k, el:$(k+'Balloon'), full:$(k+'Full'), mark:$(k+'Mark'), badge:$(k+'Badge'),
+  inflated:false, inflating:false, inflateAt:0, inflation:0, drawProgress:0, drawn:false,
+  beforeMeasured:false, immersed:false, afterMeasured:false, temp:INITIAL_TEMP,
+  dragDX:0, dragDY:0
+}]));
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const val=k=>Number($(k+'Temp').value);
+const circ=t=>INITIAL_CIRC*Math.cbrt((t+273.15)/(INITIAL_TEMP+273.15));
+const num=x=>x.toFixed(1);
+const doneFor=k=> stage===0?balloons[k].inflated:stage===1?balloons[k].drawn:stage===2?balloons[k].beforeMeasured:stage===3?balloons[k].immersed:stage===5?balloons[k].afterMeasured:false;
+const both=pred=>['cold','hot'].every(k=>pred(balloons[k]));
+const msg=x=>{$('status').textContent=x};
+function updateSteps(){
+ const data=stages[stage]||stages[5];
+ $('stepCount').textContent=finished?'اكتملت التجربة':`الخطوة ${stage+1} من 6`;
+ $('stepName').textContent=(finished?'✓ ':stage+1+'. ')+(finished?'نتائج التجربة':data.name);
+ $('stepCopy').textContent=finished?'اكتملت الملاحظات. يمكن مراجعة القياسات أو إعادة التجربة.':data.desc;
+ $('toolTip').textContent=finished?'✅ قارن القراءات الأولية والنهائية ثم أعد التجربة إن رغبت.':'💡 '+data.tip;
+ [...$('steps').querySelectorAll('.stepDot')].forEach((e,i)=>{e.classList.toggle('active',!finished&&i===stage);e.classList.toggle('done',finished||i<stage)});
+ const tray=$('toolTray'),tool=$('tool');
+ const kind=finished?null:data.kind;
+ tray.classList.toggle('noTool',!kind);
+ tool.hidden=!kind;
+ $('toolHint').innerHTML=kind?'<b>اسحب وأفلت</b><br>'+data.help:(finished?'<span class="finger">✓</span>اكتملت التجربة':stage===3?'<span class="finger">☝️</span>اسحب البالونين إلى الماء':'<span class="finger">⏱️</span>ابدأ المؤقّت وشاهد النتائج');
+ if(kind){$('toolGraphic').innerHTML=TOOL_SVG[kind];$('toolLabel').textContent=kind==='pump'?'مضخة هواء':kind==='pen'?'القلم':'شريط مرن';tool.setAttribute('aria-label','اسحب '+$('toolLabel').textContent+' إلى البالونات')}
+ $('sceneHint').textContent=finished?'اكتملت القياسات':stage===3?'اسحب البالونات إلى الماء':stage===4?'شاهد تغيّر حجم البالونين':data.help;
+ for(const k of ['cold','hot']){
+   const pill=$(k==='cold'?'pillCold':'pillHot');
+   pill.textContent=names[k]+(doneFor(k)?' ✓':' ◯');pill.classList.toggle('complete',doneFor(k));
+   $(k+'Station').classList.toggle('dropMode',stage===3&&!balloons[k].immersed);
+ }
+ $('start').disabled=running||stage!==4||seconds>=TOTAL;
+ $('pause').disabled=!running;
+}
+function advance(next){if(stage===next)return;stage=next;updateSteps()}
+function updateBalloon(k){
+ const b=balloons[k];
+ let visualScale=1;
+ if(seconds>0)visualScale=1+((circ(b.temp)/INITIAL_CIRC)-1)*7;
+ let sc=b.inflation*visualScale*(b.immersed?.65:1);
+ b.el.style.setProperty('--depth-adjust','0px');
+ b.full.setAttribute('transform',`translate(90 170) scale(${sc.toFixed(4)})`);
+ if(b.immersed&&b.inflation>.95){
+   // Measure the visible rubber ellipse, not the wrapper containing the string.
+   // Keep it completely between the water surface and the curved base of the bath
+   // across screen sizes and at all permitted temperatures.
+   const bath=$(k+'Bath').getBoundingClientRect();
+   const cooling=k==='cold'&&seconds>0?clamp((INITIAL_TEMP-b.temp)/25,0,1):0;
+   const surface=90+25*cooling;
+   const waterTop=bath.top+bath.height*surface/230;
+   const bathBottom=bath.top+bath.height*223/230;
+   const usable=Math.max(24,bathBottom-waterTop-16);
+   const ell=b.full.querySelector('ellipse');
+   let er=ell.getBoundingClientRect();
+   if(er.height>usable){
+     sc*=usable/er.height;
+     b.full.setAttribute('transform',`translate(90 170) scale(${sc.toFixed(4)})`);
+     er=ell.getBoundingClientRect();
+   }
+   const destination=waterTop+8+Math.max(0,(usable-er.height)/2);
+   b.el.style.setProperty('--depth-adjust',(destination-er.top).toFixed(2)+'px');
+ }
+ const deflated=b.el.querySelector('.deflatedBalloon'),tail=b.el.querySelector('.deflateString');
+ const fade=1-clamp(b.inflation*5,0,1);
+ deflated.style.opacity=fade;tail.style.opacity=fade;
+ b.mark.style.opacity=(b.drawProgress>0)?'1':'0';
+ b.mark.style.strokeDasharray='100';
+ b.mark.style.strokeDashoffset=String(100-100*b.drawProgress);
+ $(k+'BalloonLabel').style.visibility=(b.immersed||(activeDrag?.type==='balloon'&&activeDrag.key===k))?'hidden':'visible';
+ $(k+'Live').textContent=b.beforeMeasured?num(circ(b.temp))+' سم':'—';
+}
+function balloonsReady(){if(both(b=>b.inflated&&!b.inflating)){advance(1);msg('أحسنت! انفخ البالونان بالتساوي. الآن اسحب القلم فوق كل واحد لرسم دائرته.')}}
+function startInflating(k){const b=balloons[k];if(stage!==0||b.inflated||b.inflating)return; b.inflating=true;b.inflateAt=performance.now();soundFX('pump');msg('تتدفق كمية من الهواء إلى '+names[k]+'… شاهد التمدد.');b.el.classList.add('flash')}
+function trace(k,amount){const b=balloons[k];if(stage!==1||b.drawn||!b.inflated)return;b.drawProgress=clamp(b.drawProgress+amount,0,1);updateBalloon(k);if(b.drawProgress>=.999){b.drawn=true;soundFX('drawDone');msg('اكتمل رسم الدائرة على '+names[k]+'.');if(both(b=>b.drawn)){advance(2);msg('اكتمل رسم الدائرتين. أحضر شريط القياس ولفّه على كل بالون.')}else{updateSteps()}}}
+function measure(k){const b=balloons[k];if(stage!==2&&stage!==5)return;if(stage===2&&b.beforeMeasured)return;if(stage===5&&b.afterMeasured)return;
+ b.el.classList.remove('measuring','shownMeasurement','measureFading');void b.el.offsetWidth;b.el.classList.add('measuring');soundFX('tape');
+ const c=stage===2?INITIAL_CIRC:circ(b.temp);
+ b.badge.textContent=num(c)+' سم';
+ const which=stage, measurementSession=session;
+ msg('جارٍ لف شريط القياس حول الدائرة على '+names[k]+'…');
+ // Lock the target immediately so multiple pointer releases cannot duplicate a measurement.
+ if(stage===2)b.beforeMeasured=true;else b.afterMeasured=true;
+ setTimeout(()=>{if(session!==measurementSession || (stage!==which&&!(finished&&which===5)))return;
+ b.el.classList.add('shownMeasurement');soundFX('measure');
+ setTimeout(()=>{if(session!==measurementSession)return;b.el.classList.add('measureFading');setTimeout(()=>{if(session!==measurementSession)return;b.el.classList.remove('measuring','shownMeasurement','measureFading');},540);},1300);
+ if(which===2)$(k+'Before').textContent=num(INITIAL_CIRC);
+ else{
+  $(k+'After').textContent=num(c);
+  const diff=c-INITIAL_CIRC;const cell=$(k+'Diff');cell.textContent=(diff>0?'+':'')+num(diff);cell.className='val '+(diff<0?'negative':'positive');
+ }
+ updateSteps();
+ if(which===2&&both(x=>x.beforeMeasured)){advance(3);msg('تم تسجيل القياسات الأولية: 30.0 سم لكل بالون. اسحبهما إلى الماء.');}
+ else if(which===5&&both(x=>x.afterMeasured)){finished=true;updateSteps();$('conclusion').hidden=false;$('conclusion').innerHTML=`في الحمّام البارد (${val('cold')}°C) أصبح المحيط <strong>${num(circ(balloons.cold.temp))} سم</strong>، وفي الساخن (${val('hot')}°C) أصبح <strong>${num(circ(balloons.hot.temp))} سم</strong>.<br>الاستنتاج: يسهم التبريد في انكماش الغاز والتسخين في تمدده عند ثبات الضغط.`;msg('اكتملت التجربة! راجع أرقام القياس والاستنتاج في الجدول.');}
+ else{msg('تم قياس '+names[k]+'. '+(which===2?'قِس البالون الآخر قبل الغمر.':'قِس البالون الآخر لتكتمل النتائج.'))}
+ },700);
+}
+function place(k){const b=balloons[k];if(stage!==3||b.immersed)return;b.immersed=true;b.dragDX=0;b.dragDY=0;b.el.style.setProperty('--shift-x','0px');b.el.style.setProperty('--shift-y','0px');b.el.classList.add('immersed');soundFX('splash');updateBalloon(k);updateSteps();
+ if(both(x=>x.immersed)){advance(4);msg('البالونان في الماء الآن. شغّل المؤقّت لتبدأ الملاحظة.');}
+ else msg('تم غمر '+names[k]+'. ضع البالون الآخر في حمّامه.');
+}
+function hitBalloon(x,y){
+ for(const k of ['cold','hot']){
+   const b=balloons[k],rect=b.el.getBoundingClientRect();
+   const marginX=rect.width*.12,marginY=rect.height*.12;
+   if(x>=rect.left+marginX&&x<=rect.right-marginX&&y>=rect.top+marginY&&y<=rect.bottom-marginY)return k;
+ }
+ return null;
+}
+function pointInBath(k,x,y){const r=$(k+'Bath').getBoundingClientRect();return x>=r.left+r.width*.06&&x<=r.right-r.width*.06&&y>=r.top-r.height*.10&&y<=r.bottom+r.height*.05}
+function buildGhost(){const ghost=document.createElement('div');ghost.className='dragGhost';ghost.innerHTML=$('toolGraphic').outerHTML;document.body.appendChild(ghost);return ghost}
+const setGhost=(g,x,y)=>{if(g){g.style.left=x+'px';g.style.top=y+'px'}};
+$('tool').addEventListener('pointerdown',e=>{
+ if(finished||!stages[stage].kind||activeDrag)return;
+ e.preventDefault();
+ const ghost=buildGhost();activeDrag={type:'tool',kind:stages[stage].kind,pid:e.pointerId,ghost,lastX:e.clientX,lastY:e.clientY,target:null,drawLast:null};
+ $('tool').classList.add('is-dragging');soundFX('pickup');setGhost(ghost,e.clientX,e.clientY);
+ try{$('tool').setPointerCapture(e.pointerId)}catch{}
+});
+for(const k of ['cold','hot']){
+ const b=balloons[k];
+ b.el.addEventListener('pointerdown',e=>{
+  if(stage!==3||b.immersed||activeDrag)return;
+  e.preventDefault();const r=b.el.getBoundingClientRect();
+  activeDrag={type:'balloon',key:k,pid:e.pointerId,startX:e.clientX,startY:e.clientY,moved:false,ox:b.dragDX,oy:b.dragDY};
+  b.el.classList.add('grabbing');updateBalloon(k);try{b.el.setPointerCapture(e.pointerId)}catch{}
+ });
+}
+window.addEventListener('pointermove',e=>{
+ const d=activeDrag;if(!d||d.pid!==e.pointerId)return;
+ if(d.type==='tool'){
+  setGhost(d.ghost,e.clientX,e.clientY);
+  const k=hitBalloon(e.clientX,e.clientY);
+  for(const key of ['cold','hot'])balloons[key].el.classList.toggle('target',key===k);
+  if(d.kind==='pen'&&stage===1&&k&&balloons[k].inflated&&!balloons[k].drawn){
+    if(d.target===k&&d.drawLast){const distance=Math.hypot(e.clientX-d.drawLast.x,e.clientY-d.drawLast.y);if(distance>0.6){trace(k,Math.min(distance,45)/105);soundFX('pen')}}
+    d.target=k;d.drawLast={x:e.clientX,y:e.clientY};
+  }else{d.target=k;d.drawLast=null}
+ }else if(d.type==='balloon'){
+  const b=balloons[d.key];let dx=e.clientX-d.startX,dy=e.clientY-d.startY;
+  if(Math.abs(dx)>3||Math.abs(dy)>3)d.moved=true;
+  b.dragDX=d.ox+dx;b.dragDY=d.oy+dy;
+  b.el.style.setProperty('--shift-x',b.dragDX+'px');b.el.style.setProperty('--shift-y',b.dragDY+'px');
+  updateBalloon(d.key);
+ }
+}, {passive:false});
+function endDrag(e,cancel=false){const d=activeDrag;if(!d||d.pid!==e.pointerId)return;activeDrag=null;
+ if(d.type==='tool'){
+  d.ghost.remove();$('tool').classList.remove('is-dragging');
+  for(const k of ['cold','hot'])balloons[k].el.classList.remove('target');
+  if(cancel)return;
+  const k=hitBalloon(e.clientX,e.clientY);
+  if(!k)return;
+  if(d.kind==='pump'&&stage===0)startInflating(k);
+  if(d.kind==='tape'&&(stage===2||stage===5))measure(k);
+  // The pen responds to continuous movement over the balloon; releasing does not auto-complete the drawing.
+ }else{
+  const b=balloons[d.key];b.el.classList.remove('grabbing');
+  if(!cancel&&d.moved&&pointInBath(d.key,e.clientX,e.clientY)){place(d.key)}
+  else{b.dragDX=0;b.dragDY=0;b.el.style.setProperty('--shift-x','0px');b.el.style.setProperty('--shift-y','0px');updateBalloon(d.key)}
+ }
+}
+window.addEventListener('pointerup',e=>endDrag(e));window.addEventListener('pointercancel',e=>endDrag(e,true));
+for(const k of ['cold','hot'])$(k+'Temp').addEventListener('input',()=>{$(k+'TempOut').textContent=val(k)+'°C';soundFX('slider');if(k==='hot')updateHotEffects();else updateColdEffects();});
+$('start').addEventListener('click',()=>{if(stage!==4||running||seconds>=TOTAL)return;running=true;soundFX('start');updateSteps();msg('بدأ المؤقّت. راقب التغيّر في أحجام البالونين والدائرتين.')});
+$('pause').addEventListener('click',()=>{if(!running)return;running=false;soundFX('pause');updateSteps();msg('توقّف المؤقّت مؤقتًا. اضغط «ابدأ» لاستكمال التجربة.')});
+$('speed').addEventListener('click',()=>{soundFX('click');speed=speed===20?60:speed===60?120:20;$('speed').textContent='⚡ السرعة ×'+speed});
+function drawFrame(ts){
+ if(lastFrame===null)lastFrame=ts;const dt=Math.min((ts-lastFrame)/1000,.07);lastFrame=ts;
+ let updated=false;
+ for(const k of ['cold','hot']){
+  const b=balloons[k];
+  if(b.inflating){const t=clamp((ts-b.inflateAt)/1050,0,1);b.inflation=1-Math.pow(1-t,3);updated=true;
+    if(t>=1){b.inflating=false;b.inflated=true;b.inflation=1;b.el.classList.remove('flash');soundFX('inflateDone');updateSteps();balloonsReady();}
+  }
+ }
+ if(running){
+   seconds=Math.min(TOTAL,seconds+dt*speed);
+   const progress=1-Math.pow(1-seconds/TOTAL,2);
+   for(const k of ['cold','hot'])balloons[k].temp=INITIAL_TEMP+(val(k)-INITIAL_TEMP)*progress;
+   $('clock').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+   $('timerFill').style.width=(seconds/TOTAL*100).toFixed(2)+'%';updated=true;
+   if(seconds>=TOTAL){running=false;for(const k of ['cold','hot'])balloons[k].temp=val(k);advance(5);msg('انتهت الدقائق العشر. اسحب شريط القياس إلى كل بالون وسجّل محيطي الدائرتين بعد الغمر.');}
+ }
+ if(updated){for(const k of ['cold','hot'])updateBalloon(k);updateColdLevel();}
+ requestAnimationFrame(drawFrame);
+}
+function reset(){
+ activeDrag?.ghost?.remove();activeDrag=null;session++;stage=0;running=false;seconds=0;speed=20;lastFrame=null;finished=false;
+ $('speed').textContent='⚡ السرعة ×20';$('clock').textContent='00:00';$('timerFill').style.width='0%';
+ for(const k of ['cold','hot']){
+  const b=balloons[k];b.inflated=false;b.inflating=false;b.inflation=0;b.drawProgress=0;b.drawn=false;b.beforeMeasured=false;b.immersed=false;b.afterMeasured=false;b.temp=INITIAL_TEMP;b.dragDX=0;b.dragDY=0;
+  b.el.classList.remove('immersed','measuring','shownMeasurement','measureFading','target','grabbing','flash');b.el.style.setProperty('--shift-x','0px');b.el.style.setProperty('--shift-y','0px');
+  $(k+'Before').textContent='—';$(k+'After').textContent='—';$(k+'Diff').textContent='—';$(k+'Diff').className='val';
+  $(k+'Temp').disabled=false;$(k+'Temp').value=k==='cold'?10:70;$(k+'TempOut').textContent=val(k)+'°C';
+  updateBalloon(k);
+ }
+ $('conclusion').hidden=true;updateHotEffects();updateColdEffects();updateColdLevel();msg('ابدأ بسحب المضخة إلى البالون الأول، ثم كرّر مع الثاني.');updateSteps();
+}
+$('reset').addEventListener('click',()=>{soundFX('click');reset()});
+// The temperatures remain adjustable until the observation timer is started.
+$('start').addEventListener('click',()=>{if(running){for(const k of ['cold','hot'])$(k+'Temp').disabled=true}});
+reset();requestAnimationFrame(drawFrame);
+})();
+</script>
+</body></html>
